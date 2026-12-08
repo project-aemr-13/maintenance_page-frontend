@@ -1,0 +1,27 @@
+# Dependabot keeps the Vite/React dependencies (package.json + yarn.lock) and the
+# deploy-pages workflow actions current.
+version: 2
+# ONE PR PER REPO (fleet convention since 2026-12-04): every entry below joins the
+# `dependencies` multi-ecosystem group, so a Dependabot run opens a single version-update PR
+# for the whole repo (each PR costs a slot on the shared runner pool). The group carries the
+# schedule and commit prefix; entries keep their own directories and ignore rules. Majors ride
+# in the same PR, so read its body before merging. Security updates still arrive as their own
+# PRs. See infra/docs/github-org-constraints.md.
+multi-ecosystem-groups:
+  dependencies:
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "chore(deps)"
+
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    multi-ecosystem-group: dependencies
+    patterns: ["*"]
+
+  # GitHub Actions referenced by the workflows.
+  - package-ecosystem: github-actions
+    directory: "/"
+    multi-ecosystem-group: dependencies
+    patterns: ["*"]
